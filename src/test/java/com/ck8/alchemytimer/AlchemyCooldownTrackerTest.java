@@ -28,7 +28,7 @@ public class AlchemyCooldownTrackerTest
 	}
 
 	@Test
-	public void highAlchemyProgressesAcrossFiveServerTicks()
+	public void highAlchemyProgressesAcrossThreeServerTicksForTickPerfectQueueing()
 	{
 		long t0 = 1_000_000L;
 		tracker.startCooldown(AlchemySpell.HIGH_ALCHEMY, 100, t0, "AnimationChanged", 713);
@@ -36,45 +36,33 @@ public class AlchemyCooldownTrackerTest
 		// Cast packet arrives before Tick 0's GameTick — Tick 0 GameTick anchors elapsed = 0.
 		assertFalse(tracker.onGameTick(100, t0 + 5));
 		assertEquals(0, tracker.getElapsedTicks());
-		assertEquals(5, tracker.getRemainingTicks());
-		assertEquals(3.0, tracker.getRemainingSeconds(), 0.001);
+		assertEquals(3, tracker.getRemainingTicks());
+		assertEquals(1.8, tracker.getRemainingSeconds(), 0.001);
 		assertTrue(tracker.isOnCooldown());
 		assertFalse(tracker.isReady());
 
-		// Tick 1 -> 1 filled, 4 remaining
+		// Tick 1 -> 1 filled, 2 remaining
 		assertFalse(tracker.onGameTick(101, t0 + 600));
 		assertEquals(1, tracker.getElapsedTicks());
-		assertEquals(4, tracker.getRemainingTicks());
-		assertEquals(2.4, tracker.getRemainingSeconds(), 0.001);
-
-		// Tick 2 -> 2 filled, 3 remaining
-		assertFalse(tracker.onGameTick(102, t0 + 1200));
-		assertEquals(2, tracker.getElapsedTicks());
-		assertEquals(3, tracker.getRemainingTicks());
-		assertEquals(1.8, tracker.getRemainingSeconds(), 0.001);
-
-		// Tick 3 -> 3 filled, 2 remaining
-		assertFalse(tracker.onGameTick(103, t0 + 1800));
-		assertEquals(3, tracker.getElapsedTicks());
 		assertEquals(2, tracker.getRemainingTicks());
 		assertEquals(1.2, tracker.getRemainingSeconds(), 0.001);
 
-		// Tick 4 -> 4 filled, 1 remaining
-		assertFalse(tracker.onGameTick(104, t0 + 2400));
-		assertEquals(4, tracker.getElapsedTicks());
+		// Tick 2 -> 2 filled, 1 remaining
+		assertFalse(tracker.onGameTick(102, t0 + 1200));
+		assertEquals(2, tracker.getElapsedTicks());
 		assertEquals(1, tracker.getRemainingTicks());
 		assertEquals(0.6, tracker.getRemainingSeconds(), 0.001);
 
-		// Tick 5 -> 5 filled, Ready! (returns true once on transition)
-		assertTrue(tracker.onGameTick(105, t0 + 3000));
-		assertEquals(5, tracker.getElapsedTicks());
+		// Tick 3 -> 3 filled, Ready! (player can now click High Alch to queue tick-perfect cast)
+		assertTrue(tracker.onGameTick(103, t0 + 1800));
+		assertEquals(3, tracker.getElapsedTicks());
 		assertEquals(0, tracker.getRemainingTicks());
 		assertEquals(0.0, tracker.getRemainingSeconds(), 0.001);
 		assertTrue(tracker.isReady());
 		assertFalse(tracker.isOnCooldown());
 
-		// Subsequent ticks stay Ready and do NOT re-fire ready notification
-		assertFalse(tracker.onGameTick(106, t0 + 3600));
+		// Subsequent ticks (e.g. Tick 4 while spell is queued) stay Ready and do NOT re-fire notification
+		assertFalse(tracker.onGameTick(104, t0 + 2400));
 		assertTrue(tracker.isReady());
 		assertEquals(1, tracker.getHighAlchCount());
 		assertEquals(0, tracker.getLowAlchCount());
@@ -151,13 +139,13 @@ public class AlchemyCooldownTrackerTest
 		tracker.startCooldown(AlchemySpell.HIGH_ALCHEMY, 300, t0, "AnimationChanged", 713);
 		tracker.onGameTick(300, t0);
 
-		// Simulate 2 ticks batched after lag spike (300 -> 303)
-		assertFalse(tracker.onGameTick(303, t0 + 1800));
-		assertEquals(3, tracker.getElapsedTicks());
-		assertEquals(2, tracker.getRemainingTicks());
+		// Simulate 2 ticks batched after lag spike (300 -> 302)
+		assertFalse(tracker.onGameTick(302, t0 + 1200));
+		assertEquals(2, tracker.getElapsedTicks());
+		assertEquals(1, tracker.getRemainingTicks());
 
-		// Catch up to ready at tick 305
-		assertTrue(tracker.onGameTick(305, t0 + 3000));
+		// Catch up to ready at tick 303
+		assertTrue(tracker.onGameTick(303, t0 + 1800));
 		assertTrue(tracker.isReady());
 	}
 }

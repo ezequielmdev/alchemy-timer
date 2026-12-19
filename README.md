@@ -11,29 +11,27 @@
 
 ## Overview
 
-Consecutive High Level Alchemy (5 game ticks / 3.0s) and Low Level Alchemy (3 game ticks / 1.8s) casts require tracking server game ticks without losing rhythm. **Alchemy Timer** removes the mental math by rendering a tiny, unobtrusive tick indicator directly in-game—above your character by default—with zero side-panel clutter and zero automation.
+Consecutive High Level Alchemy (5-tick cast cadence with a **3-tick ready/queue window**) and Low Level Alchemy (3 game ticks) require tracking server game ticks without losing rhythm. **Alchemy Timer** removes the mental math by rendering a tiny, unobtrusive 3-tick indicator directly in-game—above your character by default—turning green right on Tick 3 so you can click your next Alchemy cast smoothly without dropping any ticks, with zero side-panel clutter and zero automation.
 
 ### Key Features
 
 - **Server-Tick Synchronized:** Tracks cooldowns strictly via authoritative Old School RuneScape `GameTick` events (600 ms nominal per tick) rather than frame-rate timers.
-- **Automatic Cast Detection:** Detects valid **High Level Alchemy** (5 ticks) and **Low Level Alchemy** (3 ticks) casts using server-confirmed animation and spotanim events—including standard spellbook, cosmetic fire variants, and Explorer's Ring casts.
+- **Automatic Cast Detection:** Detects valid **High Level Alchemy** (3-tick ready window for tick-perfect consecutive queuing) and **Low Level Alchemy** (3 ticks) casts using server-confirmed animation and spotanim events—including standard spellbook, cosmetic fire variants, and Explorer's Ring casts.
 - **Zero False Positives:** Clicking during cooldown, attempting to alch without runes, or clicking invalid items never resets or falsely triggers the timer.
 - **Minimal In-Game Overlay First:**
   - Displays directly inside the game viewport with no background box, no text clutter, no extra icon, and no sidebar button by default.
-  - Dynamically renders **5 segments** for High Level Alchemy and **3 segments** for Low Level Alchemy:
-    - Cast tick (Tick 0): `□□□□□`
-    - Tick 1: `■□□□□` (yellow)
-    - Tick 2: `■■□□□` (yellow)
-    - Tick 3: `■■■□□` (yellow)
-    - Tick 4: `■■■■□` (yellow)
-    - Ready (Tick 5): `■■■■■` (green)
+  - Renders **3 compact tick segments** synchronized to server game ticks:
+    - Cast tick (Tick 0): `□□□`
+    - Tick 1: `■□□` (yellow)
+    - Tick 2: `■■□` (yellow)
+    - Tick 3 (Ready to click next cast without losing ticks): `■■■` (green)
 - **Six Display Modes:**
   1. **Tick Segments** *(default)* — compact horizontal tick segments.
-  2. **Tick Countdown** — remaining ticks (`5t → 4t → 3t → 2t → 1t → Ready!`).
+  2. **Tick Countdown** — remaining ticks (`3t → 2t → 1t → Ready!`).
   3. **Circular Progress** — minimal ring synchronized to game ticks.
   4. **Progress Bar** — compact horizontal bar.
   5. **Minimal Indicator** — single status dot (yellow on cooldown, green when ready).
-  6. **Seconds Countdown** — tick-derived remaining seconds (`3.0s → 2.4s → 1.8s → 1.2s → 0.6s → Ready!`).
+  6. **Seconds Countdown** — tick-derived remaining seconds (`1.8s → 1.2s → 0.6s → Ready!`).
 - **Four Overlay Positions:**
   - **Above Player** *(default)* — follows your character's head across movement, camera rotation, zoom, and window resizing.
   - **Below Player** — anchored beneath your character.
@@ -57,7 +55,7 @@ All settings are available through the standard RuneLite configuration panel und
 ### General
 | Option | Default | Description |
 | --- | --- | --- |
-| Enable High Alchemy | `true` | Track High Level Alchemy casts (5 ticks). |
+| Enable High Alchemy | `true` | Track High Level Alchemy casts (3-tick ready window for tick-perfect consecutive casting). |
 | Enable Low Alchemy | `true` | Track Low Level Alchemy casts (3 ticks). |
 | Enable Side Panel | `false` | Optionally register a compact status side panel in the RuneLite sidebar. |
 | Enable In-Game Overlay | `true` | Render the lightweight cooldown indicator in-game. |

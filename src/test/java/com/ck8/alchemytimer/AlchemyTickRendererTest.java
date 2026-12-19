@@ -77,11 +77,11 @@ public class AlchemyTickRendererTest
 				assertTrue("Cooldown height should be positive for " + mode, cooldownSize.height > 0);
 			}
 
-			tracker.onGameTick(15, t0 + 3000);
+			tracker.onGameTick(13, t0 + 1800);
 			for (AlchemyDisplayMode mode : AlchemyDisplayMode.values())
 			{
 				when(config.displayMode()).thenReturn(mode);
-				Dimension readySize = renderer.render(g, tracker, config, 20, 20, t0 + 3000);
+				Dimension readySize = renderer.render(g, tracker, config, 20, 20, t0 + 1800);
 				assertTrue("Ready width should be positive for " + mode, readySize.width > 0);
 				assertTrue("Ready height should be positive for " + mode, readySize.height > 0);
 			}

@@ -91,7 +91,7 @@ public interface AlchemyTimerConfig extends Config
 	@ConfigItem(
 		keyName = "enableHighAlchemy",
 		name = "Enable High Alchemy",
-		description = "Track High Level Alchemy casts (5-tick cooldown).",
+		description = "Track High Level Alchemy casts (3-tick ready window for tick-perfect consecutive casting).",
 		section = generalSection,
 		position = 0
 	)

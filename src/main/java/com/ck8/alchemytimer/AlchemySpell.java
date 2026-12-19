@@ -44,7 +44,7 @@ public enum AlchemySpell
 	HIGH_ALCHEMY(
 		"High Level Alchemy",
 		"HA",
-		5,
+		3,
 		65,
 		InterfaceID.MagicSpellbook.HIGH_ALCHEMY,
 		SpriteID.Magicon.HIGH_LEVEL_ALCHEMY,
