@@ -1,64 +1,54 @@
 # Alchemy Timer
 
-**Alchemy Timer** is a lightweight RuneLite plugin developed by **CK8** that displays a minimal in-game tick indicator, allowing players to easily identify when their next High or Low Level Alchemy cast is available.
-
-> **Author / Developer / Maintainer:** CK8  
-> **Platform:** RuneLite (Old School RuneScape)  
-> **Category:** Quality of Life (QoL)  
-> **License:** BSD 2-Clause "Simplified" License
-
----
+**Alchemy Timer** is a lightweight RuneLite plugin developed by **CK8** that displays a minimal in-game tick indicator, helping you time consecutive High Level Alchemy and Low Level Alchemy casts without losing game ticks.
 
 ## Overview
 
-Consecutive High Level Alchemy (5-tick cast cadence with a **3-tick ready/queue window**) and Low Level Alchemy (3 game ticks) require tracking server game ticks without losing rhythm. **Alchemy Timer** removes the mental math by rendering a tiny, unobtrusive 3-tick indicator directly in-game—above your character by default—turning green right on Tick 3 so you can click your next Alchemy cast smoothly without dropping any ticks, with zero side-panel clutter and zero automation.
+When casting **High Level Alchemy** or **Low Level Alchemy** consecutively, **Alchemy Timer** displays a compact 3-tick indicator directly above your character (by default) with no side-panel clutter:
 
-### Key Features
+- **Cast tick (Tick 0):** `□□□`
+- **Tick 1:** `■□□` *(yellow)*
+- **Tick 2:** `■■□` *(yellow)*
+- **Tick 3 (Ready to click next Alchemy):** `■■■` *(green)*
 
-- **Server-Tick Synchronized:** Tracks cooldowns strictly via authoritative Old School RuneScape `GameTick` events (600 ms nominal per tick) rather than frame-rate timers.
-- **Automatic Cast Detection:** Detects valid **High Level Alchemy** (3-tick ready window for tick-perfect consecutive queuing) and **Low Level Alchemy** (3 ticks) casts using server-confirmed animation and spotanim events—including standard spellbook, cosmetic fire variants, and Explorer's Ring casts.
-- **Zero False Positives:** Clicking during cooldown, attempting to alch without runes, or clicking invalid items never resets or falsely triggers the timer.
-- **Minimal In-Game Overlay First:**
-  - Displays directly inside the game viewport with no background box, no text clutter, no extra icon, and no sidebar button by default.
-  - Renders **3 compact tick segments** synchronized to server game ticks:
-    - Cast tick (Tick 0): `□□□`
-    - Tick 1: `■□□` (yellow)
-    - Tick 2: `■■□` (yellow)
-    - Tick 3 (Ready to click next cast without losing ticks): `■■■` (green)
-- **Six Display Modes:**
-  1. **Tick Segments** *(default)* — compact horizontal tick segments.
-  2. **Tick Countdown** — remaining ticks (`3t → 2t → 1t → Ready!`).
-  3. **Circular Progress** — minimal ring synchronized to game ticks.
-  4. **Progress Bar** — compact horizontal bar.
-  5. **Minimal Indicator** — single status dot (yellow on cooldown, green when ready).
-  6. **Seconds Countdown** — tick-derived remaining seconds (`1.8s → 1.2s → 0.6s → Ready!`).
-- **Four Overlay Positions:**
-  - **Above Player** *(default)* — follows your character's head across movement, camera rotation, zoom, and window resizing.
-  - **Below Player** — anchored beneath your character.
-  - **Near Spell** — displayed cleanly adjacent to the active Alchemy spell icon without covering or altering its click zone.
-  - **Fixed Position** — draggable anywhere on screen (`Alt + Drag`) with fine pixel offset controls.
-- **Smart Auto-Visibility:** Appears automatically upon a valid cast, hides after configurable inactivity (default: 10 seconds), clears cleanly on logout/world hop, and optionally hides immediately when ready.
-- **Optional Side Panel:** Disabled by default. Can be toggled on in settings to view session cast counts without affecting any core overlay functionality.
+Turning green on Tick 3 matches Old School RuneScape's spell-queuing window so you can click your next High Level Alchemy cast smoothly without dropping ticks.
 
----
+## Features
 
-## Screenshots
+- **Server-Tick Synchronized:** Tracks progress strictly using in-game ticks (600 ms nominal per tick) rather than frame-rate timers.
+- **Automatic Cast Detection:** Automatically detects valid **High Level Alchemy** and **Low Level Alchemy** casts, including standard spellbook, cosmetic fire variants, and Explorer's Ring casts.
+- **No False Positives:** Clicking during cooldown, attempting to cast without runes, or clicking invalid items will not trigger or reset the indicator.
+- **Minimal By Default:** Displays directly in-game with no background box, no text clutter, no extra icon, and no sidebar button unless you opt in.
+- **Smart Auto-Visibility:** Appears automatically on a valid cast, hides after configurable inactivity (default: 10 seconds), clears cleanly on logout or world hop, and can optionally hide as soon as the next cast is ready.
+- **Optional Side Panel:** Disabled by default. Enable it in plugin settings if you want to track session High and Low Alchemy cast counts.
 
-*Real in-game screenshots taken on RuneLite (cooldown progression and ready state) will be added here upon completion of live in-game validation.*
+## Display Modes
 
----
+1. **Tick Segments** *(default)* — Compact horizontal tick segments (`□□□ → ■□□ → ■■□ → ■■■`).
+2. **Tick Countdown** — Remaining ticks (`3t → 2t → 1t → Ready!`).
+3. **Circular Progress** — Minimal circular ring synchronized to game ticks.
+4. **Progress Bar** — Compact horizontal bar.
+5. **Minimal Indicator** — Single status dot (yellow during cooldown, green when ready).
+6. **Seconds Countdown** — Tick-derived remaining seconds (`1.8s → 1.2s → 0.6s → Ready!`).
+
+## Overlay Positions
+
+- **Above Player** *(default)* — Follows your character across movement, camera rotation, zoom, and window resizing.
+- **Below Player** — Anchored beneath your character.
+- **Near Spell** — Displayed cleanly above the active Alchemy spell icon without covering or altering its click zone.
+- **Fixed Position** — Movable anywhere on screen (`Alt + Drag`) with fine horizontal and vertical pixel offsets.
 
 ## Configuration
 
-All settings are available through the standard RuneLite configuration panel under **Alchemy Timer**:
+All options are available under **Alchemy Timer** in the RuneLite configuration panel:
 
 ### General
 | Option | Default | Description |
 | --- | --- | --- |
 | Enable High Alchemy | `true` | Track High Level Alchemy casts (3-tick ready window for tick-perfect consecutive casting). |
 | Enable Low Alchemy | `true` | Track Low Level Alchemy casts (3 ticks). |
-| Enable Side Panel | `false` | Optionally register a compact status side panel in the RuneLite sidebar. |
-| Enable In-Game Overlay | `true` | Render the lightweight cooldown indicator in-game. |
+| Enable Side Panel | `false` | Optionally add a compact status side panel to the RuneLite sidebar. |
+| Enable In-Game Overlay | `true` | Display the lightweight cooldown indicator in-game. |
 | Hide When Inactive | `true` | Automatically hide the overlay after no new valid casts occur. |
 | Inactivity Timeout | `10s` | Seconds after the last valid cast before hiding (`1`–`300`). |
 | Hide When Ready | `false` | Immediately hide the overlay when the next cast becomes available. |
@@ -69,8 +59,8 @@ All settings are available through the standard RuneLite configuration panel und
 | Display Mode | `Tick Segments` | Visual style (`Tick Segments`, `Tick Countdown`, `Circular Progress`, `Progress Bar`, `Minimal Indicator`, `Seconds Countdown`). |
 | Overlay Position | `Above Player` | Screen anchor (`Above Player`, `Below Player`, `Near Spell`, `Fixed Position`). |
 | Show Ready Text | `false` | Show `Ready!` alongside graphical display modes. |
-| Show Spell Icon | `false` | Display the High/Low Alchemy spell sprite beside the indicator. |
-| Show Tick Counter | `false` | Show remaining ticks (`3t`) beside graphical modes during cooldown. |
+| Show Spell Icon | `false` | Display the High/Low Alchemy spell icon beside the indicator. |
+| Show Tick Counter | `false` | Show remaining ticks (`2t`) beside graphical modes during cooldown. |
 | Show Background | `false` | Draw a subtle translucent rounded backdrop behind the indicator. |
 | Overlay Scale | `100%` | Scale multiplier (`50%`–`250%`). |
 | Overlay Opacity | `100%` | Overall overlay opacity (`10%`–`100%`). |
@@ -94,88 +84,16 @@ All settings are available through the standard RuneLite configuration panel und
 - **Enable Visual Ready Indicator** *(default: `true`)* — Switches indicator to Ready Color when available.
 
 ### Advanced
-- **Enable Debug Mode** *(default: `false`)* — Logs cast detection and tick sync events.
-- **Show Debug Information** *(default: `false`)* — Displays compact debug diagnostics beneath the overlay (requires Debug Mode).
+- **Enable Debug Mode** *(default: `false`)* — Logs cast detection and tick synchronization events.
+- **Show Debug Information** *(default: `false`)* — Displays compact diagnostics beneath the overlay (requires Debug Mode).
 
----
+## Client Layout Support
 
-## Building from Source
+Supports **Fixed Classic**, **Resizable Classic**, and **Resizable Modern** game layouts.
 
-### Prerequisites
-- **Java 11+** JDK (compiles to Java 11 bytecode via `options.release.set(11)`)
-- **Gradle Wrapper** (included: `./gradlew` / `gradlew.bat`)
+## Privacy & Fair Play
 
-### Build & Run Unit Tests
-
-```bash
-./gradlew clean test build
-```
-
-On Windows PowerShell:
-
-```powershell
-.\gradlew.bat clean test build
-```
-
----
-
-## Running Locally & Testing with a Jagex Account
-
-The official Jagex Launcher launches the signed production RuneLite binary without developer-mode sideloading. To test local plugins safely with a **Jagex Account**, use RuneLite's officially supported developer-mode workflow:
-
-1. Launch the local RuneLite development client with **Alchemy Timer** loaded:
-   ```powershell
-   .\gradlew.bat run
-   ```
-2. Open the built-in **Jagex Auth** panel in the RuneLite developer sidebar.
-3. Click **Add Jagex Account** and complete the official Jagex login flow manually.
-4. Select your character and click **Play Now**.
-5. Open RuneLite **Configuration**, search for **Alchemy Timer**, and verify it is enabled.
-
-> **Security Notice:** Never share or commit `.runelite/credentials.properties`, session tokens, or logs containing account data.
-
----
-
-## Compatibility
-
-- **RuneLite Version:** Built and verified against RuneLite `latest.release` (`1.13.10`).
-- **Java Bytecode Target:** Java 11 (`options.release.set(11)`).
-- **Client Modes:** Supports Fixed Classic, Resizable Classic, and Resizable Modern layouts.
-
----
-
-## RuneLite & Jagex Rules Compliance
-
-**Alchemy Timer** is strictly informational and designed in full accordance with Jagex's Third-Party Client Guidelines and RuneLite Plugin Hub standards:
-
-- Performs **no** gameplay automation, auto-alching, auto-clicking, macros, or input simulation.
-- Does **not** block clicks, modify player actions, alter spell cooldowns, or resize/move spellbook click zones.
-- Uses exclusively public RuneLite APIs (`net.runelite.api.*` and `net.runelite.client.*`).
-- Makes **zero** external network requests and collects **zero** personal or telemetry data.
-
-*Note: This plugin is prepared for future submission to the RuneLite Plugin Hub and has not yet been submitted or officially approved.*
-
----
-
-## Publishing to GitHub & RuneLite Plugin Hub
-
-1. **Create a public GitHub repository** (e.g. `alchemy-timer`) and push this project:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial release of Alchemy Timer by CK8"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/alchemy-timer.git
-   git push -u origin main
-   ```
-2. **Fork [`runelite/plugin-hub`](https://github.com/runelite/plugin-hub)** and add a manifest file at `plugins/alchemy-timer`:
-   ```properties
-   repository=https://github.com/<your-username>/alchemy-timer.git
-   commit=<full-40-char-commit-sha>
-   ```
-3. **Open a Pull Request** against `runelite/plugin-hub` following the official Plugin Hub review checklist.
-
----
+**Alchemy Timer** is purely informational: it performs no gameplay automation, never blocks or modifies clicks, makes zero external network requests, and collects no player data.
 
 ## License
 
